@@ -43,7 +43,7 @@ EXPECTED_FILES = {
 }
 ALLOWED_ROOT = {
     "projectinfo.md", "catalog-v001.xml", "README.md", "AGENTS.md", "LICENSE",
-    ".gitignore", "Protege-5.6.9", "__pycache__", *EXPECTED_DIRS,
+    ".gitignore", ".git", "Protege-5.6.9", "__pycache__", *EXPECTED_DIRS,
 }
 
 

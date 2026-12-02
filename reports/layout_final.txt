@@ -10,6 +10,6 @@ test_topic_folders_contain_deliverables (__main__.LayoutTests.test_topic_folders
 A clean root without scattered deliverables. ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 2.324s
+Ran 5 tests in 2.824s
 
 OK
