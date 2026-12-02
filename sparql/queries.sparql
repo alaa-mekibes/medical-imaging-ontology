@@ -1,0 +1,52 @@
+# @name patients_appointments
+# Patients and the date of their appointment.
+@prefix : <http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#> .
+SELECT ?lastName ?firstName ?date WHERE {
+  ?patient a :Patient .
+  ?patient :lastName ?lastName .
+  ?patient :firstName ?firstName .
+  ?patient :booksAppointment ?appointment .
+  ?appointment :appointmentDate ?date .
+}
+LIMIT 20
+
+# @name exams_machines
+# Exams, price and equipment used.
+@prefix : <http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#> .
+SELECT ?exam ?price ?machine WHERE {
+  ?exam :examPrice ?price .
+  ?exam :usesEquipment ?machine .
+}
+LIMIT 20
+
+# @name exam_counts
+# Number of exams per subclass of MedicalExam.
+@prefix : <http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+SELECT ?type (COUNT(?exam) AS ?count) WHERE {
+  ?exam a ?type .
+  ?type rdfs:subClassOf :MedicalExam .
+}
+GROUP BY ?type
+LIMIT 20
+
+# @name invoices_payments
+# Invoices, status and amount of the associated payment.
+@prefix : <http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#> .
+SELECT ?number ?status ?amount WHERE {
+  ?invoice a :Invoice .
+  ?invoice :invoiceNumber ?number .
+  ?invoice :paymentStatus ?status .
+  ?payment :paysInvoice ?invoice .
+  ?payment :amount ?amount .
+}
+LIMIT 20
+
+# @name wikidata_alignments
+# Local classes aligned with Wikidata through skos:exactMatch.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+SELECT ?class ?target WHERE {
+  ?class skos:exactMatch ?target .
+  FILTER (STRSTARTS(?target, "http://www.wikidata.org/entity/"))
+}
+LIMIT 20
