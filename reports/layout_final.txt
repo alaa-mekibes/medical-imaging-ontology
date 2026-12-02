@@ -1,0 +1,15 @@
+test_catalog_points_to_moved_ontology (__main__.LayoutTests.test_catalog_points_to_moved_ontology)
+Protégé must find the ontology from the project root. ... ok
+test_generated_results_are_in_reports (__main__.LayoutTests.test_generated_results_are_in_reports)
+Scripts write their outputs into the right folder. ... ok
+test_markdown_links_resolve (__main__.LayoutTests.test_markdown_links_resolve)
+No report link may point to a moved file. ... ok
+test_scripts_run_from_project_root (__main__.LayoutTests.test_scripts_run_from_project_root)
+The documented commands must work from the root. ... ok
+test_topic_folders_contain_deliverables (__main__.LayoutTests.test_topic_folders_contain_deliverables)
+A clean root without scattered deliverables. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.324s
+
+OK

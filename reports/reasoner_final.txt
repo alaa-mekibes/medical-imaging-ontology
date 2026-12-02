@@ -1,0 +1,30 @@
+=== Main ontology ===
+coherent=true
+inferred=MRI001 type MRIExam
+inferred=MRI002 type MRIExam
+inferred=MRI003 type MRIExam
+inverse=Appointment001 bookedBy -> Patient001
+inverse=Invoice001 paidBy -> Payment001
+inverse=Invoice002 paidBy -> Payment002
+
+=== T1 - MRI001 is also a CTScan ===
+coherent=false
+
+=== T2 - two generatedBy on Invoice001 ===
+coherent=false
+
+=== T3 - two concernsExam on Appointment001 ===
+coherent=false
+
+=== T4 - MRI001 without explicit equipment ===
+coherent=true
+inferred=MRI001 type MRIExam
+inferred=MRI002 type MRIExam
+inferred=MRI003 type MRIExam
+inverse=Appointment001 bookedBy -> Patient001
+inverse=Invoice001 paidBy -> Payment001
+inverse=Invoice002 paidBy -> Payment002
+
+=== T5 - Patient001 is also a Doctor ===
+coherent=false
+

@@ -1,0 +1,7 @@
+Graph loaded: 951 triples
+patients_appointments: 7 row(s)
+exams_machines: 10 row(s)
+exam_counts: 5 row(s)
+invoices_payments: 2 row(s)
+wikidata_alignments: 8 row(s)
+Wrote: sparql_results.md

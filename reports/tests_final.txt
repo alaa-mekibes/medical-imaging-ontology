@@ -1,0 +1,15 @@
+test_functional_counter_includes_inverses (__main__.ProjectTests.test_functional_counter_includes_inverses) ... ok
+test_functional_data_properties (__main__.ProjectTests.test_functional_data_properties) ... ok
+test_hermit_driver_is_reproducible (__main__.ProjectTests.test_hermit_driver_is_reproducible) ... ok
+test_llm_custom_question_writes_one_result (__main__.ProjectTests.test_llm_custom_question_writes_one_result) ... ok
+test_llm_queries_are_portable (__main__.ProjectTests.test_llm_queries_are_portable) ... ok
+test_llm_question_flag_is_available (__main__.ProjectTests.test_llm_question_flag_is_available) ... ok
+test_radiologist_is_subclass_of_doctor (__main__.ProjectTests.test_radiologist_is_subclass_of_doctor) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.615s
+
+OK
+Question 1/1: Which patients have a last name?
+  success: 5 row(s)
+Wrote: question.md (1/1 successes)

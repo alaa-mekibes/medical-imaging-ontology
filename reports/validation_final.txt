@@ -1,0 +1,79 @@
+[OK]   30 OWL classes
+[OK]   26 object properties
+[OK]   16 data properties
+[OK]   13 owl:inverseOf declarations
+[OK]   6 functional object properties
+[OK]   15 OWL restrictions
+[OK]   MRIExam is a defined class
+[OK]   7 AllDisjointClasses groups
+[OK]   60 individuals in RDF/XML
+[OK]   60 individuals in Turtle
+[OK]   same individual names in both files
+[OK]   RDF/XML: Appointment001 has a concernsExam
+[OK]   RDF/XML: Appointment002 has a concernsExam
+[OK]   RDF/XML: Appointment003 has a concernsExam
+[OK]   RDF/XML: Appointment004 has a concernsExam
+[OK]   RDF/XML: Appointment005 has a concernsExam
+[OK]   RDF/XML: Appointment006 has a concernsExam
+[OK]   RDF/XML: Appointment007 has a concernsExam
+[OK]   RDF/XML: Payment001 has a paysInvoice
+[OK]   RDF/XML: Payment002 has a paysInvoice
+[OK]   RDF/XML: Report001 has a producedBy
+[OK]   RDF/XML: Report002 has a producedBy
+[OK]   RDF/XML: all exams have a technician
+[OK]   RDF/XML: all exams have a radiologist
+[OK]   RDF/XML: all patients have a report
+[OK]   RDF/XML: amount stays functional
+[OK]   RDF/XML: appointmentDate stays functional
+[OK]   RDF/XML: birthDate stays functional
+[OK]   RDF/XML: booksAppointment stays functional
+[OK]   RDF/XML: concernsExam stays functional
+[OK]   RDF/XML: correspondsTo stays functional
+[OK]   RDF/XML: equipmentModel stays functional
+[OK]   RDF/XML: examDuration stays functional
+[OK]   RDF/XML: examPrice stays functional
+[OK]   RDF/XML: firstName stays functional
+[OK]   RDF/XML: generatesInvoice stays functional
+[OK]   RDF/XML: invoiceNumber stays functional
+[OK]   RDF/XML: issueDate stays functional
+[OK]   RDF/XML: lastName stays functional
+[OK]   RDF/XML: paymentStatus stays functional
+[OK]   RDF/XML: paysInvoice stays functional
+[OK]   RDF/XML: producesReport stays functional
+[OK]   RDF/XML: specialty stays functional
+[OK]   RDF/XML: staffNumber stays functional
+[OK]   Turtle: Appointment001 has a concernsExam
+[OK]   Turtle: Appointment002 has a concernsExam
+[OK]   Turtle: Appointment003 has a concernsExam
+[OK]   Turtle: Appointment004 has a concernsExam
+[OK]   Turtle: Appointment005 has a concernsExam
+[OK]   Turtle: Appointment006 has a concernsExam
+[OK]   Turtle: Appointment007 has a concernsExam
+[OK]   Turtle: Payment001 has a paysInvoice
+[OK]   Turtle: Payment002 has a paysInvoice
+[OK]   Turtle: Report001 has a producedBy
+[OK]   Turtle: Report002 has a producedBy
+[OK]   Turtle: all exams have a technician
+[OK]   Turtle: all exams have a radiologist
+[OK]   Turtle: all patients have a report
+[OK]   Turtle: amount stays functional
+[OK]   Turtle: appointmentDate stays functional
+[OK]   Turtle: birthDate stays functional
+[OK]   Turtle: booksAppointment stays functional
+[OK]   Turtle: concernsExam stays functional
+[OK]   Turtle: correspondsTo stays functional
+[OK]   Turtle: equipmentModel stays functional
+[OK]   Turtle: examDuration stays functional
+[OK]   Turtle: examPrice stays functional
+[OK]   Turtle: firstName stays functional
+[OK]   Turtle: generatesInvoice stays functional
+[OK]   Turtle: invoiceNumber stays functional
+[OK]   Turtle: issueDate stays functional
+[OK]   Turtle: lastName stays functional
+[OK]   Turtle: paymentStatus stays functional
+[OK]   Turtle: paysInvoice stays functional
+[OK]   Turtle: producesReport stays functional
+[OK]   Turtle: specialty stays functional
+[OK]   Turtle: staffNumber stays functional
+
+All checks pass.

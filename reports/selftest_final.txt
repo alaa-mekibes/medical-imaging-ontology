@@ -1,0 +1,5 @@
+[PASS] valid query: expected True, got True
+[PASS] UPDATE forbidden: expected False, got False
+[PASS] missing LIMIT: expected False, got False
+[PASS] two queries: expected False, got False
+Self-test: 4/4 passed
