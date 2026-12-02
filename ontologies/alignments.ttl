@@ -1,0 +1,16 @@
+@prefix :     <http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd:   <http://www.wikidata.org/entity/> .
+@prefix dbp:  <http://dbpedia.org/resource/> .
+
+# Verified semantic alignments between the local classes and two public KGs.
+# Each class has one Wikidata target and one DBpedia target.
+
+:MRI           skos:exactMatch wd:Q161238 , dbp:Magnetic_resonance_imaging .
+:CTScan       skos:exactMatch wd:Q32566  , dbp:Computed_tomography .
+:XRay  skos:exactMatch wd:Q3610264, dbp:Projectional_radiography .
+:Ultrasound   skos:exactMatch wd:Q234904 , dbp:Medical_ultrasound .
+:Mammography  skos:exactMatch wd:Q324634 , dbp:Mammography .
+:Patient       skos:exactMatch wd:Q181600 , dbp:Patient .
+:Doctor       skos:exactMatch wd:Q39631  , dbp:Physician .
+:Radiologist    skos:exactMatch wd:Q18245236, dbp:Radiologist .
