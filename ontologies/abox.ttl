@@ -1,0 +1,365 @@
+@prefix :        <http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix swrl:    <http://www.w3.org/2003/11/swrl#> .
+
+<http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5>     rdf:type owl:Ontology ;
+    rdfs:label "Medical Imaging Center — 60 individuals" .
+
+:UltrasoundMachine001     :maintenanceDate "2025-04-05T00:00:00"^^xsd:dateTime ;
+    :equipmentModel "Mindray DC-70" ;
+    rdf:type :UltrasoundMachine, owl:NamedIndividual .
+
+:MRIMachine001     :maintenanceDate "2025-01-15T00:00:00"^^xsd:dateTime ;
+    :equipmentModel "Siemens Magnetom 1.5T" ;
+    rdf:type :MRIMachine, owl:NamedIndividual .
+
+:XRayMachine001     :maintenanceDate "2025-03-10T00:00:00"^^xsd:dateTime ;
+    :equipmentModel "Philips DigitalDiagnost" ;
+    rdf:type :XRayMachine, owl:NamedIndividual .
+
+:CTScanner001     :maintenanceDate "2025-02-20T00:00:00"^^xsd:dateTime ;
+    :equipmentModel "GE Revolution CT" ;
+    rdf:type :CTScanner, owl:NamedIndividual .
+
+:Report001     :issueDate "2025-06-16T00:00:00"^^xsd:dateTime ;
+    :producedBy :Radiologist001 ;
+    rdf:type :MedicalReport, owl:NamedIndividual .
+
+:Report002     :issueDate "2025-06-17T00:00:00"^^xsd:dateTime ;
+    :producedBy :Radiologist002 ;
+    rdf:type :MedicalReport, owl:NamedIndividual .
+
+:Ultrasound001     :examDuration "30"^^xsd:integer ;
+    :examPrice "2500.00"^^xsd:double ;
+    :usesEquipment :UltrasoundMachine001 ;
+    rdf:type :Ultrasound, owl:NamedIndividual .
+
+:Ultrasound002     :examDuration "35"^^xsd:integer ;
+    :examPrice "2700.00"^^xsd:double ;
+    :usesEquipment :UltrasoundMachine001 ;
+    rdf:type :Ultrasound, owl:NamedIndividual .
+
+:MammographyUnit001     :maintenanceDate "2025-05-12T00:00:00"^^xsd:dateTime ;
+    :equipmentModel "Siemens Mammomat" ;
+    rdf:type :MedicalEquipment, owl:NamedIndividual .
+
+:Invoice001     :generatedBy :Appointment001 ;
+    :invoiceNumber "FAC-2025-001" ;
+    :paymentStatus "Paid" ;
+    rdf:type :Invoice, owl:NamedIndividual .
+
+:Invoice002     :generatedBy :Appointment002 ;
+    :invoiceNumber "FAC-2025-002" ;
+    :paymentStatus "Pending" ;
+    rdf:type :Invoice, owl:NamedIndividual .
+
+:Invoice003     :generatedBy :Appointment006 ;
+    :invoiceNumber "FAC-2025-003" ;
+    :paymentStatus "Paid" ;
+    rdf:type :Invoice, owl:NamedIndividual .
+
+:MRI001     :examDuration "45"^^xsd:integer ;
+    :examPrice "4500.00"^^xsd:double ;
+    :usesEquipment :MRIMachine001 ;
+    rdf:type :MRI, owl:NamedIndividual .
+
+:MRI002     :examDuration "50"^^xsd:integer ;
+    :examPrice "4800.00"^^xsd:double ;
+    :usesEquipment :MRIMachine001 ;
+    rdf:type :MRI, owl:NamedIndividual .
+
+:MRI003     :examDuration "40"^^xsd:integer ;
+    :examPrice "4600.00"^^xsd:double ;
+    :usesEquipment :MRIMachine001 ;
+    rdf:type :MRI, owl:NamedIndividual .
+
+:Mammography001     :examDuration "25"^^xsd:integer ;
+    :examPrice "2800.00"^^xsd:double ;
+    :usesEquipment :MammographyUnit001 ;
+    rdf:type :Mammography, owl:NamedIndividual .
+
+:RadiologyTechnician001     :lastName "Saidi" ;
+    :staffNumber "MAN-001" ;
+    :firstName "Yacine" ;
+    :performsExam :MRI001, :MRI002, :MRI003 ;
+    rdf:type :RadiologyTechnician, owl:NamedIndividual .
+
+:RadiologyTechnician002     :lastName "Mebarki" ;
+    :staffNumber "MAN-002" ;
+    :firstName "Amal" ;
+    :performsExam :CTScan001, :CTScan002 ;
+    rdf:type :RadiologyTechnician, owl:NamedIndividual .
+
+:RadiologyTechnician003     :lastName "Taleb" ;
+    :staffNumber "MAN-003" ;
+    :firstName "Hocine" ;
+    :performsExam :XRay001, :XRay002 ;
+    rdf:type :RadiologyTechnician, owl:NamedIndividual .
+
+:RadiologyTechnician004     :lastName "Ould Ali" ;
+    :staffNumber "MAN-004" ;
+    :firstName "Nabila" ;
+    :performsExam :Ultrasound001, :Ultrasound002, :Mammography001 ;
+    rdf:type :RadiologyTechnician, owl:NamedIndividual .
+
+:Doctor001     :lastName "Bouzid" ;
+    :staffNumber "MED-001" ;
+    :firstName "Nadia" ;
+    :prescribes :Prescription001 ;
+    :specialty "General Medicine" ;
+    rdf:type :Doctor, owl:NamedIndividual .
+
+:Doctor002     :lastName "Hadjali" ;
+    :staffNumber "MED-002" ;
+    :firstName "Rachid" ;
+    :specialty "Cardiology" ;
+    rdf:type :Doctor, owl:NamedIndividual .
+
+:Doctor003     :lastName "Bensalem" ;
+    :staffNumber "MED-003" ;
+    :firstName "Fatima" ;
+    :specialty "Pediatrics" ;
+    rdf:type :Doctor, owl:NamedIndividual .
+
+:Doctor004     :lastName "Cherif" ;
+    :staffNumber "MED-004" ;
+    :firstName "Youcef" ;
+    :specialty "General Surgery" ;
+    rdf:type :Doctor, owl:NamedIndividual .
+
+:Doctor005     :lastName "Djerbal" ;
+    :staffNumber "MED-005" ;
+    :firstName "Salima" ;
+    :specialty "Dermatology" ;
+    rdf:type :Doctor, owl:NamedIndividual .
+
+:Prescription001     :issueDate "2025-06-14T00:00:00"^^xsd:dateTime ;
+    rdf:type :Prescription, owl:NamedIndividual .
+
+:Prescription002     :issueDate "2025-06-19T00:00:00"^^xsd:dateTime ;
+    rdf:type :Prescription, owl:NamedIndividual .
+
+:Payment001     :amount "4500.00"^^xsd:double ;
+    :paysInvoice :Invoice001 ;
+    rdf:type :Payment, owl:NamedIndividual .
+
+:Payment002     :amount "4800.00"^^xsd:double ;
+    :paysInvoice :Invoice002 ;
+    rdf:type :Payment, owl:NamedIndividual .
+
+:Patient001     :address "12 Olive Tree Street, Algiers" ;
+    :birthDate "1978-03-12T00:00:00"^^xsd:dateTime ;
+    :makesPayment :Payment001 ;
+    :lastName "Benali" ;
+    :staffNumber "PAT-001" ;
+    :hasReport :Report001 ;
+    :booksAppointment :Appointment001 ;
+    :firstName "Amine" ;
+    :phone "0555123401" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient002     :address "5 Zirout Youcef Boulevard, Algiers" ;
+    :birthDate "1985-07-24T00:00:00"^^xsd:dateTime ;
+    :makesPayment :Payment002 ;
+    :lastName "Khelifi" ;
+    :staffNumber "PAT-002" ;
+    :hasReport :Report002 ;
+    :booksAppointment :Appointment002 ;
+    :firstName "Sara" ;
+    :phone "0661987602" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient003     :address "18 Liberty Avenue, Oran" ;
+    :birthDate "1990-11-05T00:00:00"^^xsd:dateTime ;
+    :lastName "Haddad" ;
+    :staffNumber "PAT-003" ;
+    :hasReport :Report001 ;
+    :booksAppointment :Appointment003 ;
+    :firstName "Youssef" ;
+    :phone "0555123403" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient004     :address "7 National Street, Constantine" ;
+    :birthDate "1969-02-17T00:00:00"^^xsd:dateTime ;
+    :lastName "Bouchema" ;
+    :staffNumber "PAT-004" ;
+    :hasReport :Report002 ;
+    :booksAppointment :Appointment004 ;
+    :firstName "Inès" ;
+    :phone "0661987604" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient005     :address "3 Colonel Amirouche Boulevard, Algiers" ;
+    :birthDate "2001-06-30T00:00:00"^^xsd:dateTime ;
+    :lastName "Brahimi" ;
+    :staffNumber "PAT-005" ;
+    :hasReport :Report001 ;
+    :booksAppointment :Appointment005 ;
+    :firstName "Karim" ;
+    :phone "0555123405" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient006     :address "22 Palm Tree Street, Blida" ;
+    :birthDate "1988-09-14T00:00:00"^^xsd:dateTime ;
+    :lastName "Chaïb" ;
+    :staffNumber "PAT-006" ;
+    :hasReport :Report002 ;
+    :booksAppointment :Appointment006 ;
+    :firstName "Nadia" ;
+    :phone "0661987606" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient007     :address "9 Gambetta Avenue, Oran" ;
+    :birthDate "1975-12-01T00:00:00"^^xsd:dateTime ;
+    :lastName "Dahmani" ;
+    :staffNumber "PAT-007" ;
+    :hasReport :Report001 ;
+    :booksAppointment :Appointment007 ;
+    :firstName "Rachid" ;
+    :phone "0555123407" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient008     :address "14 Larbi Ben M'Hidi Street, Algiers" ;
+    :birthDate "1995-04-19T00:00:00"^^xsd:dateTime ;
+    :lastName "Farsi" ;
+    :staffNumber "PAT-008" ;
+    :hasReport :Report002 ;
+    :firstName "Malika" ;
+    :phone "0661987608" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient009     :address "6 Mostefa Ben Boulaïd Boulevard, Batna" ;
+    :birthDate "1982-08-08T00:00:00"^^xsd:dateTime ;
+    :lastName "Guesmi" ;
+    :staffNumber "PAT-009" ;
+    :hasReport :Report001 ;
+    :firstName "Sofiene" ;
+    :phone "0555123409" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient010     :address "11 Cherry Tree Street, Algiers" ;
+    :birthDate "2000-01-25T00:00:00"^^xsd:dateTime ;
+    :lastName "Hamidi" ;
+    :staffNumber "PAT-010" ;
+    :hasReport :Report002 ;
+    :firstName "Amina" ;
+    :phone "0661987610" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient011     :address "2 Republic Avenue, Setif" ;
+    :birthDate "1965-05-11T00:00:00"^^xsd:dateTime ;
+    :lastName "Kaci" ;
+    :staffNumber "PAT-011" ;
+    :hasReport :Report001 ;
+    :firstName "Farid" ;
+    :phone "0555123411" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Patient012     :address "8 Meknassi Street, Tlemcen" ;
+    :birthDate "1993-10-03T00:00:00"^^xsd:dateTime ;
+    :lastName "Lazri" ;
+    :staffNumber "PAT-012" ;
+    :hasReport :Report002 ;
+    :firstName "Chaima" ;
+    :phone "0661987612" ;
+    rdf:type :Patient, owl:NamedIndividual .
+
+:Appointment001     :concernsExam :MRI001 ;
+    :appointmentDate "2025-06-15T09:30:00"^^xsd:dateTime ;
+    :generatesInvoice :Invoice001 ;
+    rdf:type :ConfirmedAppointment, owl:NamedIndividual .
+
+:Appointment002     :concernsExam :CTScan001 ;
+    :appointmentDate "2025-06-16T10:00:00"^^xsd:dateTime ;
+    :generatesInvoice :Invoice002 ;
+    rdf:type :ConfirmedAppointment, owl:NamedIndividual .
+
+:Appointment003     :concernsExam :MRI002 ;
+    :appointmentDate "2025-06-20T14:00:00"^^xsd:dateTime ;
+    rdf:type :PendingAppointment, owl:NamedIndividual .
+
+:Appointment004     :concernsExam :Ultrasound001 ;
+    :appointmentDate "2025-06-21T11:30:00"^^xsd:dateTime ;
+    rdf:type :PendingAppointment, owl:NamedIndividual .
+
+:Appointment005     :concernsExam :XRay001 ;
+    :appointmentDate "2025-06-10T08:00:00"^^xsd:dateTime ;
+    rdf:type :CancelledAppointment, owl:NamedIndividual .
+
+:Appointment006     :concernsExam :Mammography001 ;
+    :appointmentDate "2025-06-23T15:00:00"^^xsd:dateTime ;
+    :generatesInvoice :Invoice003 ;
+    rdf:type :ConfirmedAppointment, owl:NamedIndividual .
+
+:Appointment007     :concernsExam :CTScan002 ;
+    :appointmentDate "2025-06-24T16:00:00"^^xsd:dateTime ;
+    rdf:type :CancelledAppointment, owl:NamedIndividual .
+
+:XRay001     :examDuration "10"^^xsd:integer ;
+    :examPrice "1500.00"^^xsd:double ;
+    :usesEquipment :XRayMachine001 ;
+    rdf:type :XRay, owl:NamedIndividual .
+
+:XRay002     :examDuration "12"^^xsd:integer ;
+    :examPrice "1600.00"^^xsd:double ;
+    :usesEquipment :XRayMachine001 ;
+    rdf:type :XRay, owl:NamedIndividual .
+
+:Radiologist001     :interpretsExam :MRI001, :MRI003 ;
+    :lastName "Hamdi" ;
+    :staffNumber "RAD-001" ;
+    :firstName "Karim" ;
+    :producesReport :Report001 ;
+    rdf:type :Radiologist, owl:NamedIndividual .
+
+:Radiologist002     :interpretsExam :CTScan001, :CTScan002 ;
+    :lastName "Amrani" ;
+    :staffNumber "RAD-002" ;
+    :firstName "Leila" ;
+    :producesReport :Report002 ;
+    rdf:type :Radiologist, owl:NamedIndividual .
+
+:Radiologist003     :interpretsExam :MRI002, :XRay001, :XRay002 ;
+    :lastName "Belkacem" ;
+    :staffNumber "RAD-003" ;
+    :firstName "Omar" ;
+    rdf:type :Radiologist, owl:NamedIndividual .
+
+:Radiologist004     :interpretsExam :Ultrasound001, :Ultrasound002, :Mammography001 ;
+    :lastName "Zaid" ;
+    :staffNumber "RAD-004" ;
+    :firstName "Sonia" ;
+    rdf:type :Radiologist, owl:NamedIndividual .
+
+:ExamResult001     :correspondsTo :MRI001 ;
+    :issueDate "2025-06-16T00:00:00"^^xsd:dateTime ;
+    rdf:type :ExamResult, owl:NamedIndividual .
+
+:CTScan001     :examDuration "20"^^xsd:integer ;
+    :examPrice "3500.00"^^xsd:double ;
+    :usesEquipment :CTScanner001 ;
+    rdf:type :CTScan, owl:NamedIndividual .
+
+:CTScan002     :examDuration "25"^^xsd:integer ;
+    :examPrice "3700.00"^^xsd:double ;
+    :usesEquipment :CTScanner001 ;
+    rdf:type :CTScan, owl:NamedIndividual .
+
+:Secretary001     :lastName "Cherif" ;
+    :staffNumber "SEC-001" ;
+    :firstName "Lila" ;
+    rdf:type :Secretary, owl:NamedIndividual .
+
+:Secretary002     :lastName "Benali" ;
+    :staffNumber "SEC-002" ;
+    :firstName "Sarah" ;
+    rdf:type :Secretary, owl:NamedIndividual .
+
+:Secretary003     :lastName "Mekhalfia" ;
+    :staffNumber "SEC-003" ;
+    :firstName "Nadia" ;
+    rdf:type :Secretary, owl:NamedIndividual .
