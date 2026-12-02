@@ -1,0 +1,24 @@
+# Bundled external tool (large, not part of the deliverable)
+Protege-5.6.9/
+
+# Compiled Java (ReasonerCheck.class is kept on purpose as a deliverable)
+*.class
+!reasoning/ReasonerCheck.class
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local logs and temporary files
+*.log
+*.tmp
