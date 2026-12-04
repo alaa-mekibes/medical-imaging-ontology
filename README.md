@@ -143,6 +143,14 @@ ollama serve
 python scripts/llm_sparql_demo.py
 ```
 
+The model is already configured in `scripts/llm_sparql_demo.py`:
+
+```python
+MODEL = "qwen2.5-coder:7b"
+```
+
+If you pull a different Ollama tag, change that constant to the same name.
+
 You get:
 
 ```text
