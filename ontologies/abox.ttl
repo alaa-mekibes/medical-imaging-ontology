@@ -7,7 +7,7 @@
 @prefix swrl:    <http://www.w3.org/2003/11/swrl#> .
 
 <http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5>     rdf:type owl:Ontology ;
-    rdfs:label "Medical Imaging Center — 60 individuals" .
+    rdfs:label "Medical Imaging Center — 62 individuals" .
 
 :UltrasoundMachine001     :maintenanceDate "2025-04-05T00:00:00"^^xsd:dateTime ;
     :equipmentModel "Mindray DC-70" ;
@@ -45,7 +45,7 @@
 
 :MammographyUnit001     :maintenanceDate "2025-05-12T00:00:00"^^xsd:dateTime ;
     :equipmentModel "Siemens Mammomat" ;
-    rdf:type :MedicalEquipment, owl:NamedIndividual .
+    rdf:type :MammographyMachine, owl:NamedIndividual .
 
 :Invoice001     :generatedBy :Appointment001 ;
     :invoiceNumber "FAC-2025-001" ;
@@ -116,6 +116,7 @@
 :Doctor002     :lastName "Hadjali" ;
     :staffNumber "MED-002" ;
     :firstName "Rachid" ;
+    :prescribes :Prescription002 ;
     :specialty "Cardiology" ;
     rdf:type :Doctor, owl:NamedIndividual .
 
@@ -363,3 +364,15 @@
     :staffNumber "SEC-003" ;
     :firstName "Nadia" ;
     rdf:type :Secretary, owl:NamedIndividual .
+
+:DataEntryAgent001     :lastName "Haddad" ;
+    :staffNumber "SAI-001" ;
+    :firstName "Samir" ;
+    :registers :Patient001, :Patient002 ;
+    rdf:type :DataEntryAgent, owl:NamedIndividual .
+
+:DataEntryAgent002     :lastName "Rahmani" ;
+    :staffNumber "SAI-002" ;
+    :firstName "Ines" ;
+    :registers :Patient003, :Patient004 ;
+    rdf:type :DataEntryAgent, owl:NamedIndividual .

@@ -26,6 +26,41 @@ class ProjectTests(unittest.TestCase):
     def test_radiologist_is_subclass_of_doctor(self) -> None:
         parents = set(self.tbox.objects(uri("Radiologist"), URIRef(RDFS + "subClassOf")))
         self.assertIn(uri("Doctor"), parents, "Radiologist must be a subclass of Doctor")
+        self.assertNotIn(uri("Person"), parents, "Person is redundant on Radiologist")
+
+    def test_mammography_machine_is_equipment(self) -> None:
+        parents = set(self.tbox.objects(uri("MammographyMachine"), URIRef(RDFS + "subClassOf")))
+        self.assertEqual(parents, {uri("MedicalEquipment")})
+        types = set(self.tbox.objects(uri("MammographyUnit001"), URIRef(RDF + "type")))
+        self.assertIn(uri("MammographyMachine"), types)
+
+    def test_data_entry_agent_is_person_and_registers_patients(self) -> None:
+        parents = set(self.tbox.objects(uri("DataEntryAgent"), URIRef(RDFS + "subClassOf")))
+        self.assertEqual(parents, {uri("Person")})
+        inverse = set(self.tbox.objects(uri("registers"), URIRef(OWL + "inverseOf")))
+        self.assertEqual(inverse, {uri("registeredBy")})
+        registered = set(self.tbox.objects(uri("DataEntryAgent001"), uri("registers")))
+        self.assertEqual(registered, {uri("Patient001"), uri("Patient002")})
+
+    def test_exam_uses_exactly_one_equipment(self) -> None:
+        from rdfkit import BNode
+
+        restrictions = [
+            o for o in self.tbox.objects(uri("MedicalExam"), URIRef(RDFS + "subClassOf"))
+            if isinstance(o, BNode)
+        ]
+        qualified = [
+            r for r in restrictions
+            if set(self.tbox.objects(r, URIRef(OWL + "onProperty"))) == {uri("usesEquipment")}
+            and list(self.tbox.objects(r, URIRef(OWL + "qualifiedCardinality")))
+        ]
+        self.assertEqual(len(qualified), 1)
+        self.assertEqual(
+            set(self.tbox.objects(qualified[0], URIRef(OWL + "onClass"))),
+            {uri("MedicalEquipment")},
+        )
+        cardinality = list(self.tbox.objects(qualified[0], URIRef(OWL + "qualifiedCardinality")))
+        self.assertEqual(str(cardinality[0]), "1")
 
     def test_functional_counter_includes_inverses(self) -> None:
         from validate_tbox import functional_counts

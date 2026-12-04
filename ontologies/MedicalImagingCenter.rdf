@@ -120,6 +120,19 @@
         <owl:onProperty rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#generatesInvoice"/>
         <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Invoice"/>
     </rdf:Description>
+    <rdf:Description rdf:nodeID=":n200restriction">
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+        <owl:onProperty rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#usesEquipment"/>
+        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MammographyMachine"/>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID=":n201restriction">
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+        <owl:onProperty rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#usesEquipment"/>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+        <owl:onClass rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalEquipment"/>
+    </rdf:Description>
     <rdf:Description rdf:nodeID=":n133disjoint">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
@@ -181,7 +194,13 @@
     <rdf:Description rdf:nodeID=":n143disjoint">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-        <owl:members rdf:nodeID=":n147list"/>
+        <owl:members rdf:nodeID=":n201list"/>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID=":n201list">
+        <rdf:first rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MammographyMachine"/>
+        <rdf:rest rdf:nodeID=":n147list"/>
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
     </rdf:Description>
     <rdf:Description rdf:nodeID=":n144list">
         <rdf:first rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#UltrasoundMachine"/>
@@ -250,7 +269,13 @@
     <rdf:Description rdf:nodeID=":n155disjoint">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-        <owl:members rdf:nodeID=":n159list"/>
+        <owl:members rdf:nodeID=":n200list"/>
+    </rdf:Description>
+    <rdf:Description rdf:nodeID=":n200list">
+        <rdf:first rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#DataEntryAgent"/>
+        <rdf:rest rdf:nodeID=":n159list"/>
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
     </rdf:Description>
     <rdf:Description rdf:nodeID=":n156list">
         <rdf:first rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Secretary"/>
@@ -397,6 +422,7 @@
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalDocument">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalImagingCenter"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Ultrasound">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
@@ -423,25 +449,27 @@
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MammographyUnit001">
         <ns0:maintenanceDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2025-05-12T00:00:00</ns0:maintenanceDate>
         <ns0:equipmentModel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Siemens Mammomat</ns0:equipmentModel>
-        <rdf:type rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalEquipment"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MammographyMachine"/>
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalEquipment">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalImagingCenter"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MammographyMachine">
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalEquipment"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalExam">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalImagingCenter"/>
         <rdfs:subClassOf rdf:nodeID=":n129restriction"/>
         <rdfs:subClassOf rdf:nodeID=":n130restriction"/>
-    </rdf:Description>
-    <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MRIExam">
-        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalExam"/>
-        <owl:equivalentClass rdf:nodeID=":n116intersection"/>
+        <rdfs:subClassOf rdf:nodeID=":n201restriction"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Invoice">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
@@ -507,6 +535,7 @@
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
         <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalExam"/>
+        <rdfs:subClassOf rdf:nodeID=":n200restriction"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Mammography001">
         <ns0:examDuration rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</ns0:examDuration>
@@ -583,6 +612,7 @@
         <ns0:staffNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MED-002</ns0:staffNumber>
         <ns0:firstName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rachid</ns0:firstName>
         <ns0:specialty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cardiology</ns0:specialty>
+        <ns0:prescribes rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Prescription002"/>
         <rdf:type rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Doctor"/>
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -814,6 +844,7 @@
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Person">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalImagingCenter"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Appointment001">
         <ns0:concernsExam rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MRI001"/>
@@ -893,7 +924,6 @@
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
         <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Doctor"/>
-        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Person"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Radiologist001">
         <ns0:interpretsExam rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MRI001"/>
@@ -942,6 +972,7 @@
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Appointment">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalImagingCenter"/>
         <rdfs:subClassOf rdf:nodeID=":n120restriction"/>
         <rdfs:subClassOf rdf:nodeID=":n121restriction"/>
     </rdf:Description>
@@ -1000,6 +1031,11 @@
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
         <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Person"/>
     </rdf:Description>
+    <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#DataEntryAgent">
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Person"/>
+    </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Secretary001">
         <ns0:lastName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cherif</ns0:lastName>
         <ns0:staffNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SEC-001</ns0:staffNumber>
@@ -1024,9 +1060,30 @@
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     </rdf:Description>
+    <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#DataEntryAgent001">
+        <ns0:lastName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Haddad</ns0:lastName>
+        <ns0:staffNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SAI-001</ns0:staffNumber>
+        <ns0:firstName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Samir</ns0:firstName>
+        <ns0:registers rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Patient001"/>
+        <ns0:registers rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Patient002"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#DataEntryAgent"/>
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#DataEntryAgent002">
+        <ns0:lastName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rahmani</ns0:lastName>
+        <ns0:staffNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SAI-002</ns0:staffNumber>
+        <ns0:firstName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ines</ns0:firstName>
+        <ns0:registers rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Patient003"/>
+        <ns0:registers rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Patient004"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#DataEntryAgent"/>
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Transaction">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalImagingCenter"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#hasResult">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
@@ -1306,6 +1363,20 @@
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
         <rdfs:domain rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Person"/>
         <rdfs:range rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalImagingCenter"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#registers">
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#DataEntryAgent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Patient"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#registeredBy"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#registeredBy">
+        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#Patient"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#DataEntryAgent"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#registers"/>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#usesEquipment">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>

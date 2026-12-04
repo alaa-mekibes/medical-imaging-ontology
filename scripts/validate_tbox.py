@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the ontology structure and the consistency of the 60 individuals."""
+"""Check the ontology structure and the consistency of the 62 individuals."""
 
 from __future__ import annotations
 
@@ -16,13 +16,13 @@ TTL_FILE = ROOT / "ontologies" / "abox.ttl"
 
 EXPECTED_CLASSES = {
     "MedicalImagingCenter", "Person", "Patient", "Doctor", "Radiologist",
-    "RadiologyTechnician", "Secretary", "MedicalExam", "MRI", "CTScan",
+    "RadiologyTechnician", "Secretary", "DataEntryAgent", "MedicalExam", "MRI", "CTScan",
     "XRay", "Ultrasound", "Mammography", "Appointment",
     "ConfirmedAppointment", "CancelledAppointment", "PendingAppointment",
     "MedicalEquipment", "MRIMachine", "CTScanner",
-    "XRayMachine", "UltrasoundMachine", "MedicalDocument",
+    "XRayMachine", "UltrasoundMachine", "MammographyMachine", "MedicalDocument",
     "MedicalReport", "Prescription", "ExamResult", "Transaction", "Invoice",
-    "Payment", "MRIExam",
+    "Payment",
 }
 
 EXPECTED_OBJECT_PROPERTIES = {
@@ -32,7 +32,7 @@ EXPECTED_OBJECT_PROPERTIES = {
     "producedBy", "hasReport", "belongsTo", "generatesInvoice",
     "generatedBy", "makesPayment", "madeBy", "worksIn",
     "employs", "prescribes", "prescribedBy", "correspondsTo",
-    "hasResult", "paysInvoice", "paidBy",
+    "hasResult", "paysInvoice", "paidBy", "registers", "registeredBy",
 }
 
 EXPECTED_DATA_PROPERTIES = {
@@ -58,6 +58,7 @@ INVERSE_PAIRS = {
         ("prescribes", "prescribedBy"),
         ("correspondsTo", "hasResult"),
         ("paysInvoice", "paidBy"),
+        ("registers", "registeredBy"),
     )
 }
 
@@ -75,10 +76,10 @@ EXPECTED_FUNCTIONAL = {NS_PREFIX + name for name in (
 DISJOINT_GROUPS = [
     {"MRI", "CTScan", "XRay", "Ultrasound", "Mammography"},
     {"ConfirmedAppointment", "CancelledAppointment", "PendingAppointment"},
-    {"MRIMachine", "CTScanner", "XRayMachine", "UltrasoundMachine"},
+    {"MRIMachine", "CTScanner", "XRayMachine", "UltrasoundMachine", "MammographyMachine"},
     {"MedicalReport", "Prescription", "ExamResult"},
     {"Invoice", "Payment"},
-    {"Patient", "Doctor", "RadiologyTechnician", "Secretary"},
+    {"Patient", "Doctor", "RadiologyTechnician", "Secretary", "DataEntryAgent"},
     {"Person", "MedicalExam", "Appointment", "MedicalEquipment", "MedicalDocument", "Transaction"},
 ]
 
@@ -165,15 +166,15 @@ def main() -> int:
     object_properties = {s for s in tbox.subjects(RDF_TYPE, URIRef(OWL + "ObjectProperty")) if isinstance(s, URIRef)}
     data_properties = {s for s in tbox.subjects(RDF_TYPE, URIRef(OWL + "DatatypeProperty")) if isinstance(s, URIRef)}
 
-    check(names(classes) == EXPECTED_CLASSES, "30 OWL classes", errors,
+    check(names(classes) == EXPECTED_CLASSES, "31 OWL classes", errors,
           f"expected {len(EXPECTED_CLASSES)}, found {len(classes)}")
-    check(names(object_properties) == EXPECTED_OBJECT_PROPERTIES, "26 object properties", errors,
+    check(names(object_properties) == EXPECTED_OBJECT_PROPERTIES, "28 object properties", errors,
           f"expected {len(EXPECTED_OBJECT_PROPERTIES)}, found {len(object_properties)}")
     check(names(data_properties) == EXPECTED_DATA_PROPERTIES, "16 data properties", errors,
           f"expected {len(EXPECTED_DATA_PROPERTIES)}, found {len(data_properties)}")
 
     inverse_pairs = {frozenset({s, o}) for s, o in tbox.subject_objects(URIRef(OWL + "inverseOf"))}
-    check(inverse_pairs == INVERSE_PAIRS, "13 owl:inverseOf declarations", errors,
+    check(inverse_pairs == INVERSE_PAIRS, "14 owl:inverseOf declarations", errors,
           f"expected {len(INVERSE_PAIRS)}, found {len(inverse_pairs)}")
 
     functional = {s for s in tbox.subjects(RDF_TYPE, URIRef(OWL + "FunctionalProperty")) if isinstance(s, URIRef)}
@@ -181,11 +182,7 @@ def main() -> int:
           f"missing {sorted(names(EXPECTED_FUNCTIONAL - functional))}")
 
     restrictions = set(tbox.subjects(RDF_TYPE, URIRef(OWL + "Restriction")))
-    check(len(restrictions) == 15, "15 OWL restrictions", errors, f"found {len(restrictions)}")
-
-    equivalent = set(tbox.subject_objects(URIRef(OWL + "equivalentClass")))
-    check(len(equivalent) == 1 and uri("MRIExam") in {s for s, _ in equivalent},
-          "MRIExam is a defined class", errors, f"found {len(equivalent)} equivalence(s)")
+    check(len(restrictions) == 17, "17 OWL restrictions", errors, f"found {len(restrictions)}")
 
     disjoint_nodes = set(tbox.subjects(RDF_TYPE, URIRef(OWL + "AllDisjointClasses")))
     check(len(disjoint_nodes) == 7, "7 AllDisjointClasses groups", errors,
@@ -193,9 +190,9 @@ def main() -> int:
 
     rdf_individuals = individuals_of(tbox)
     ttl_individuals = individuals_of(abox)
-    check(len(rdf_individuals) == 60, "60 individuals in RDF/XML", errors,
+    check(len(rdf_individuals) == 62, "62 individuals in RDF/XML", errors,
           f"found {len(rdf_individuals)}")
-    check(len(ttl_individuals) == 60, "60 individuals in Turtle", errors,
+    check(len(ttl_individuals) == 62, "62 individuals in Turtle", errors,
           f"found {len(ttl_individuals)}")
     check(rdf_individuals == ttl_individuals, "same individual names in both files", errors,
           f"difference {sorted(names(rdf_individuals ^ ttl_individuals))}")

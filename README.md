@@ -22,7 +22,7 @@ python -m pip install lxml Pillow
 
 ## 2. Validate the ontology
 
-Goal: confirm that the ontology has the expected structure and that the 60 individuals are consistent in both RDF files.
+Goal: confirm that the ontology has the expected structure and that the 62 individuals are consistent in both RDF files.
 
 Command:
 
@@ -52,7 +52,7 @@ ontologies/MedicalImagingCenter.rdf
 
 Start the reasoner with `Reasoner > HermiT > Start reasoner`.
 
-You get the class hierarchy, the properties, the individuals, and the inferred classes. For example, MRI exams should appear as `MRIExam` after reasoning.
+You get the class hierarchy, the properties and the individuals, with inverse properties and cardinality restrictions checked by HermiT.
 
 If `Start reasoner` fails with `NoClassDefFoundError: gnu/getopt/Getopt`, use the command-line reasoner in step 4.
 
@@ -191,7 +191,7 @@ Goal: update the ontology without breaking validation or the generated results.
 Steps:
 
 1. Edit `ontologies/MedicalImagingCenter.rdf`.
-2. Keep `ontologies/abox.ttl` in sync with it. Both files must describe the same 60 individuals.
+2. Keep `ontologies/abox.ttl` in sync with it. Both files must describe the same 62 individuals.
 3. If you add or remove classes, properties, or individuals, update the expected lists in `scripts/validate_tbox.py` and the related tests.
 4. Rerun the validation, reasoner, SPARQL, and test commands.
 
@@ -218,7 +218,7 @@ Do not edit files in `reports/` or `screenshots/` by hand. Rerun the scripts to 
 `ontologies/` holds the ontology files:
 
 - `MedicalImagingCenter.rdf`: the full ontology, including the TBox and ABox.
-- `abox.ttl`: the same ABox in Turtle, with the 60 individuals.
+- `abox.ttl`: the same ABox in Turtle, with the 62 individuals.
 - `alignments.ttl`: `skos:exactMatch` links to Wikidata and DBpedia.
 
 `scripts/` holds the local RDF/SPARQL engine, validators, test runners, and the LLM demo.

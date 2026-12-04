@@ -3,7 +3,6 @@ import java.io.File;
 import org.semanticweb.HermiT.Reasoner;
 import org.semanticweb.owlapi.apibinding.OWLManager;
 import org.semanticweb.owlapi.model.IRI;
-import org.semanticweb.owlapi.model.OWLClass;
 import org.semanticweb.owlapi.model.OWLDataFactory;
 import org.semanticweb.owlapi.model.OWLNamedIndividual;
 import org.semanticweb.owlapi.model.OWLObjectProperty;
@@ -30,13 +29,6 @@ public class ReasonerCheck {
         boolean consistent = reasoner.isConsistent();
         System.out.println("coherent=" + consistent);
         if (consistent) {
-            OWLClass mriExam = dataFactory.getOWLClass(IRI.create(BASE + "MRIExam"));
-            for (OWLNamedIndividual individual : ontology.getIndividualsInSignature()) {
-                if (reasoner.getInstances(mriExam, false).containsEntity(individual)) {
-                    System.out.println("inferred=" + individual.getIRI().getShortForm()
-                            + " type MRIExam");
-                }
-            }
             reportInverse(reasoner, dataFactory, "Appointment001", "bookedBy");
             reportInverse(reasoner, dataFactory, "Invoice001", "paidBy");
             reportInverse(reasoner, dataFactory, "Invoice002", "paidBy");
