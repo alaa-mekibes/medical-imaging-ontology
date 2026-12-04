@@ -1,13 +1,12 @@
-[OK]   30 OWL classes
-[OK]   26 object properties
+[OK]   31 OWL classes
+[OK]   28 object properties
 [OK]   16 data properties
-[OK]   13 owl:inverseOf declarations
+[OK]   14 owl:inverseOf declarations
 [OK]   6 functional object properties
-[OK]   15 OWL restrictions
-[OK]   MRIExam is a defined class
+[OK]   16 OWL restrictions
 [OK]   7 AllDisjointClasses groups
-[OK]   60 individuals in RDF/XML
-[OK]   60 individuals in Turtle
+[OK]   62 individuals in RDF/XML
+[OK]   62 individuals in Turtle
 [OK]   same individual names in both files
 [OK]   RDF/XML: Appointment001 has a concernsExam
 [OK]   RDF/XML: Appointment002 has a concernsExam

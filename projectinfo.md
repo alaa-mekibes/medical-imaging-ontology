@@ -15,31 +15,32 @@ Below is the **fully completed** specification. Everything from the source docum
 | 5 | Radiologist | Doctor | 4 |
 | 6 | RadiologyTechnician | Person | 3 |
 | 7 | Secretary | Person | 3 |
-| 8 | MedicalExam | MedicalImagingCenter | 2 |
-| 9 | MRI | MedicalExam | 3 |
-| 10 | CTScan | MedicalExam | 3 |
-| 11 | XRay | MedicalExam | 3 |
-| 12 | Ultrasound | MedicalExam | 3 |
-| 13 | Mammography | MedicalExam | 3 |
-| 14 | Appointment | MedicalImagingCenter | 2 |
-| 15 | ConfirmedAppointment | Appointment | 3 |
-| 16 | CancelledAppointment | Appointment | 3 |
-| 17 | PendingAppointment | Appointment | 3 |
-| 18 | MedicalEquipment | MedicalImagingCenter | 2 |
-| 19 | MRIMachine | MedicalEquipment | 3 |
-| 20 | CTScanner | MedicalEquipment | 3 |
-| 21 | XRayMachine | MedicalEquipment | 3 |
-| 22 | UltrasoundMachine | MedicalEquipment | 3 |
-| 23 | MedicalDocument | MedicalImagingCenter | 2 |
-| 24 | MedicalReport | MedicalDocument | 3 |
-| 25 | Prescription | MedicalDocument | 3 |
-| 26 | ExamResult | MedicalDocument | 3 |
-| 27 | Transaction | MedicalImagingCenter | 2 |
-| 28 | Invoice | Transaction | 3 |
-| 29 | Payment | Transaction | 3 |
-| 30 | MRIExam | MedicalExam | 3 (defined class) |
+| 8 | DataEntryAgent | Person | 3 |
+| 9 | MedicalExam | MedicalImagingCenter | 2 |
+| 10 | MRI | MedicalExam | 3 |
+| 11 | CTScan | MedicalExam | 3 |
+| 12 | XRay | MedicalExam | 3 |
+| 13 | Ultrasound | MedicalExam | 3 |
+| 14 | Mammography | MedicalExam | 3 |
+| 15 | Appointment | MedicalImagingCenter | 2 |
+| 16 | ConfirmedAppointment | Appointment | 3 |
+| 17 | CancelledAppointment | Appointment | 3 |
+| 18 | PendingAppointment | Appointment | 3 |
+| 19 | MedicalEquipment | MedicalImagingCenter | 2 |
+| 20 | MRIMachine | MedicalEquipment | 3 |
+| 21 | CTScanner | MedicalEquipment | 3 |
+| 22 | XRayMachine | MedicalEquipment | 3 |
+| 23 | UltrasoundMachine | MedicalEquipment | 3 |
+| 24 | MammographyMachine | MedicalEquipment | 3 |
+| 25 | MedicalDocument | MedicalImagingCenter | 2 |
+| 26 | MedicalReport | MedicalDocument | 3 |
+| 27 | Prescription | MedicalDocument | 3 |
+| 28 | ExamResult | MedicalDocument | 3 |
+| 29 | Transaction | MedicalImagingCenter | 2 |
+| 30 | Invoice | Transaction | 3 |
+| 31 | Payment | Transaction | 3 |
 
-> **Note:** `Radiologist` is a subclass of `Doctor` (a radiologist *is a* doctor). `MRIExam` is a **defined** class (EquivalentTo), not a primitive one - it is created in Table 5.
+> **Note:** `Radiologist` is a subclass of `Doctor` (a radiologist *is a* doctor). `DataEntryAgent` is a subclass of `Person`, and `MammographyMachine` is a subclass of `MedicalEquipment`.
 
 ---
 
@@ -73,8 +74,10 @@ Below is the **fully completed** specification. Everything from the source docum
 | 24 | hasResult | MedicalExam | ExamResult | InverseOf correspondsTo | correspondsTo |
 | 25 | paysInvoice | Payment | Invoice | Functional | paidBy |
 | 26 | paidBy | Invoice | Payment | InverseOf paysInvoice | paysInvoice |
+| 27 | registers | DataEntryAgent | Patient | - | registeredBy |
+| 28 | registeredBy | Patient | DataEntryAgent | InverseOf registers | registers |
 
-> **Object property axioms to declare globally:** All 26 properties are `owl:ObjectProperty`. Add `owl:Functional` where noted. Inverse pairs must be declared with `owl:inverseOf` on **one** side only (Protégé infers the other).
+> **Object property axioms to declare globally:** All 28 properties are `owl:ObjectProperty`. Add `owl:Functional` where noted. Inverse pairs must be declared with `owl:inverseOf` on **one** side only (Protégé infers the other).
 
 ---
 
@@ -158,25 +161,26 @@ Below is the **fully completed** specification. Everything from the source docum
 
 ---
 
-## Table 5 - Complete OWL Restrictions & Defined Classes
+## Table 5 - Complete OWL Restrictions
 
 | # | Axiom Type | Class | Manchester Syntax | Purpose |
 |---|-----------|-------|-------------------|---------|
-| 1 | EquivalentTo | MRIExam | `MedicalExam and usesEquipment some MRIMachine` | Defined class - reasoner classifies MRI exams |
-| 2 | SubClassOf | Patient | `booksAppointment some Appointment` | Every patient has at least one appointment |
-| 3 | SubClassOf | Appointment | `concernsExam exactly 1 MedicalExam` | An appointment concerns exactly one exam |
-| 4 | SubClassOf | Appointment | `bookedBy exactly 1 Patient` | An appointment belongs to exactly one patient |
-| 5 | SubClassOf | MedicalReport | `producedBy exactly 1 Radiologist` | A report is produced by exactly one radiologist |
-| 6 | SubClassOf | Invoice | `generatedBy exactly 1 Appointment` | An invoice comes from exactly one appointment |
-| 7 | SubClassOf | Payment | `paysInvoice exactly 1 Invoice` | A payment settles exactly one invoice |
-| 8 | SubClassOf | MRI | `usesEquipment some MRIMachine` | Every MRI exam uses an MRI machine |
-| 9 | SubClassOf | CTScan | `usesEquipment some CTScanner` | Every CT exam uses a CT scanner |
-| 10 | SubClassOf | XRay | `usesEquipment some XRayMachine` | X-ray uses X-ray machine |
-| 11 | SubClassOf | Ultrasound | `usesEquipment some UltrasoundMachine` | Ultrasound uses ultrasound machine |
+| 1 | SubClassOf | Patient | `booksAppointment some Appointment` | Every patient has at least one appointment |
+| 2 | SubClassOf | Appointment | `concernsExam exactly 1 MedicalExam` | An appointment concerns exactly one exam |
+| 3 | SubClassOf | Appointment | `bookedBy exactly 1 Patient` | An appointment belongs to exactly one patient |
+| 4 | SubClassOf | MedicalReport | `producedBy exactly 1 Radiologist` | A report is produced by exactly one radiologist |
+| 5 | SubClassOf | Invoice | `generatedBy exactly 1 Appointment` | An invoice comes from exactly one appointment |
+| 6 | SubClassOf | Payment | `paysInvoice exactly 1 Invoice` | A payment settles exactly one invoice |
+| 7 | SubClassOf | MRI | `usesEquipment some MRIMachine` | Every MRI exam uses an MRI machine |
+| 8 | SubClassOf | CTScan | `usesEquipment some CTScanner` | Every CT exam uses a CT scanner |
+| 9 | SubClassOf | XRay | `usesEquipment some XRayMachine` | X-ray uses X-ray machine |
+| 10 | SubClassOf | Ultrasound | `usesEquipment some UltrasoundMachine` | Ultrasound uses an ultrasound machine |
+| 11 | SubClassOf | Mammography | `usesEquipment some MammographyMachine` | Mammography uses a mammography machine |
 | 12 | SubClassOf | MedicalExam | `performedBy some RadiologyTechnician` | Every exam is performed by a technician |
 | 13 | SubClassOf | MedicalExam | `interpretedBy some Radiologist` | Every exam is interpreted by a radiologist |
-| 14 | SubClassOf | Patient | `hasReport some MedicalReport` | Every patient has at least one report |
-| 15 | SubClassOf | ConfirmedAppointment | `generatesInvoice some Invoice` | Confirmed appointments generate an invoice |
+| 14 | SubClassOf | MedicalExam | `usesEquipment exactly 1 MedicalEquipment` | Every exam uses exactly one piece of equipment |
+| 15 | SubClassOf | Patient | `hasReport some MedicalReport` | Every patient has at least one report |
+| 16 | SubClassOf | ConfirmedAppointment | `generatesInvoice some Invoice` | Confirmed appointments generate an invoice |
 
 ---
 
@@ -200,7 +204,7 @@ Below is the **fully completed** specification. Everything from the source docum
 
 | # | Rule (SWRL) | Inference |
 |---|-------------|-----------|
-| 1 | `Patient(?p) ∧ booksAppointment(?p, ?r) ∧ concernsExam(?r, ?e) ∧ usesEquipment(?e, ?m) ∧ MRIMachine(?m) → hasMRIExam(?p, ?e)` | Patient has an MRI exam |
+| 1 | `Patient(?p) ∧ booksAppointment(?p, ?r) ∧ concernsExam(?r, ?e) ∧ usesEquipment(?e, ?m) ∧ MRIMachine(?m) → hasExam(?p, ?e)` | Patient has an MRI exam |
 | 2 | `Appointment(?r) ∧ bookedBy(?r, ?p) ∧ Patient(?p) ∧ appointmentDate(?r, ?d) → hasAppointmentDate(?p, ?d)` | Patient's appointment date |
 | 3 | `Payment(?pay) ∧ paysInvoice(?pay, ?f) ∧ Invoice(?f) ∧ amount(?pay, ?m) → aPayeMontant(?f, ?m)` | Invoice amount paid |
 
@@ -212,7 +216,7 @@ Below is the **fully completed** specification. Everything from the source docum
 
 | # | Setup | Reasoner | Expected Inference |
 |---|-------|----------|-------------------|
-| 1 | MRI001 (type MedicalExam) + usesEquipment → MachineIRM001 (type MRIMachine) | HermiT | MRI001 inferred as **MRIExam** (yellow) |
+| 1 | MRI001 (type MRI) + usesEquipment → MRIMachine001 (type MRIMachine) | HermiT | MRI001 keeps its type MRI; `usesEquipment` and the inverse `usedBy` are entailed |
 | 2 | Patient001 booksAppointment Appointment001; Appointment001 concernsExam MRI001 | HermiT | No new class, but inverse `bookedBy` inferred |
 | 3 | MRI001 typed as both MRI and CTScan | HermiT | **Inconsistency** detected (disjointness) |
 | 4 | Invoice001 with two `generatedBy` values | HermiT | **Inconsistency** (functional property violation) |
@@ -238,12 +242,12 @@ Below is the **fully completed** specification. Everything from the source docum
 | Part | Deliverable | Protégé Location | Status |
 |------|-------------|------------------|--------|
 | 1 | Ontology file `MedicalImagingCenter.owl` | File → New → OWL | ☐ |
-| 2 | 30 classes (Table 1) | Classes tab | ☐ |
-| 3 | Full hierarchy with Radiologist ⊑ Doctor | Classes tab | ☐ |
-| 4 | 26 object properties (Table 2) with inverses + characteristics | Object properties tab | ☐ |
+| 2 | 31 classes (Table 1) | Classes tab | ☐ |
+| 3 | Full hierarchy with Radiologist ⊑ Doctor and DataEntryAgent ⊑ Person | Classes tab | ☐ |
+| 4 | 28 object properties (Table 2) with inverses + characteristics | Object properties tab | ☐ |
 | 5 | 16 data properties (Table 3) with XSD ranges | Data properties tab | ☐ |
-| 6 | 28 individuals (Table 4) with full assertions | Individuals tab | ☐ |
-| 7 | 15 restrictions + 1 defined class (Table 5) | Classes → Description | ☐ |
+| 6 | 62 individuals in the ABox (Table 4 shows the assertion pattern) | Individuals tab | ☐ |
+| 7 | 16 restrictions (Table 5) | Classes → Description | ☐ |
 | 8 | 7 disjointness groups (Table 6) | Classes → Disjoint With | ☐ |
 | 9 | 3 SWRL rules (Table 7, optional) | SWRLTab | ☐ |
 | 10 | HermiT reasoner run + inference verification (Table 8) | Reasoner → HermiT | ☐ |
@@ -262,7 +266,7 @@ Below is the **fully completed** specification. Everything from the source docum
 | 4 | Create object properties (Table 2) | Enter domain/range; declare inverses; set Functional |
 | 5 | Create data properties (Table 3) | Enter domain + XSD range; set Functional |
 | 6 | Create individuals (Table 4) | Assign types + all data/object assertions |
-| 7 | Add restrictions (Table 5) | EquivalentTo for MRIExam; SubClassOf for others |
+| 7 | Add restrictions (Table 5) | SubClassOf restrictions for the listed classes |
 | 8 | Add disjointness (Table 6) | Select siblings → Make All Disjoint |
 | 9 | Add SWRL rules (Table 7, optional) | SWRLTab |
 | 10 | Run HermiT | Reasoner → HermiT → Start reasoner |
@@ -279,12 +283,11 @@ Below is the **fully completed** specification. Everything from the source docum
 | T1 | Type MRI001 as both `MRI` and `CTScan` | HermiT: **Inconsistent ontology** (disjoint) |
 | T2 | Give Invoice001 two `generatedBy` values | HermiT: **Inconsistent** (Functional) |
 | T3 | Give Appointment001 two `concernsExam` values | HermiT: **Inconsistent** (exactly 1) |
-| T4 | Remove `usesEquipment` from MRI001 | MRI001 loses `MRIExam` inference (still consistent) |
+| T4 | Remove `usesEquipment` from MRI001 | Ontology stays consistent; the restriction `MRI ⊑ ∃usesEquipment.MRIMachine` still entails an anonymous equipment filler |
 | T5 | Type Patient001 as `Doctor` | **Inconsistent** (Patient ⊥ Doctor) |
-| T6 | Add `MRIExam` type manually to CTScan001 with MRIMachine equipment | Reasoner keeps it (consistent, but semantically wrong - check manually) |
 
 ---
 
 ### What was added to reach 100%
 
-Compared to the original document, this version adds: **Radiologist ⊑ Doctor** hierarchy fix, **16 extra object properties** (inverses + center/staff/document relations), **7 extra data properties**, **full individual data values** (23 more individuals/assertions), **15 formal restrictions + 1 defined class**, **7 disjointness groups**, **3 SWRL rules**, **6 reasoner test cases**, **6 consistency validation tests**, and a **12-step build order**. Every element from the source (classes, 9 object properties, 9 data properties, 5 individuals, the MRIExam inference example, and the analogy section) is preserved and completed.
+Compared to the original document, this version adds: **Radiologist ⊑ Doctor** hierarchy fix, **16 extra object properties** (inverses + center/staff/document relations), **7 extra data properties**, **full individual data values** (23 more individuals/assertions), **16 restrictions**, **7 disjointness groups**, **3 SWRL rules**, **6 reasoner test cases**, **6 consistency validation tests**, and a **12-step build order**. Every element from the source (classes, 9 object properties, 9 data properties, 5 individuals, the MRI equipment restriction example, and the analogy section) is preserved and completed.

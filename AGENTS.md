@@ -5,7 +5,7 @@
 - Focus constraint to preserve: case study includes mini-ontology construction, OWL reasoner use (Protégé/Pellet/HermiT), knowledge-graph integration (Wikidata/DBpedia), and extension toward LLM + Knowledge Graph.
 
 ## Layout (project-root relative)
-- `ontologies/`: `MedicalImagingCenter.rdf` (full TBox+ABox RDF/XML), `abox.ttl` (ABox Turtle, same 60 named individuals), `alignments.ttl` (`skos:exactMatch` to Wikidata/DBpedia).
+- `ontologies/`: `MedicalImagingCenter.rdf` (full TBox+ABox RDF/XML), `abox.ttl` (ABox Turtle, same 62 named individuals), `alignments.ttl` (`skos:exactMatch` to Wikidata/DBpedia).
 - `scripts/`: Python entrypoints and local `rdfkit.py` RDF/SPARQL engine. Run scripts from repo root as `python scripts/<name>.py`.
 - `reasoning/`: `ReasonerCheck.java/.class` for OWLAPI+HermiT checks; `scripts/run_reasoner_tests.py` drives cases.
 - `sparql/queries.sparql`: named SPARQL queries (`# @name ...`).

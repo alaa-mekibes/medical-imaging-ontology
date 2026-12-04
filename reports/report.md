@@ -23,9 +23,9 @@ Three forms of inference are useful for the rest of the report:
 
 HermiT performs deduction. Statistical learning and uncertain reasoning (for example Bayesian networks or fuzzy logic) cover induction and abduction.
 
-## 2. Ontology and the 60 individuals
+## 2. Ontology and the 62 individuals
 
-The [`MedicalImagingCenter.rdf`](../ontologies/MedicalImagingCenter.rdf) file contains the full ontology in RDF/XML (an exchange format read by Protégé): **30 classes**, **26 object properties**, **16 data properties**, **15 restrictions** and **7 groups of disjoint classes**. The [`abox.ttl`](../ontologies/abox.ttl) file is the Turtle serialization of the ABox: the same 60 individuals with the same assertions, but without class or property declarations. Both describe exactly **60 named individuals**: 12 patients, 5 doctors, 4 radiologists, 4 technicians, 3 secretaries, 5 pieces of equipment, 10 exams, 7 appointments, 5 documents, 3 invoices and 2 payments.
+The [`MedicalImagingCenter.rdf`](../ontologies/MedicalImagingCenter.rdf) file contains the full ontology in RDF/XML (an exchange format read by Protégé): **31 classes**, **28 object properties**, **16 data properties**, **16 restrictions** and **7 groups of disjoint classes**. The [`abox.ttl`](../ontologies/abox.ttl) file is the Turtle serialization of the ABox: the same 62 individuals with the same assertions, but without class or property declarations. Both describe exactly **62 named individuals**: 12 patients, 5 doctors, 4 radiologists, 4 technicians, 3 secretaries, 2 data entry agents, 5 pieces of equipment, 10 exams, 7 appointments, 5 documents, 3 invoices and 2 payments.
 
 The namespace is `http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#`. The data uses only the declared datatypes: `xsd:dateTime` for dates, `xsd:double` for prices and amounts, `xsd:integer` for `examDuration`, `xsd:string` for everything else.
 
@@ -35,10 +35,9 @@ The formal mechanisms added at level 2 are:
 - functionality (`owl:FunctionalProperty`) on six properties, including `concernsExam` and `paysInvoice`;
 - "exactly 1" cardinality for mandatory relations;
 - `someValuesFrom` restrictions, for example `MRI ⊑ ∃usesEquipment.MRIMachine`;
-- the defined class `MRIExam ≡ MedicalExam ⊓ ∃usesEquipment.MRIMachine`;
 - disjointness, which forbids being both `MRI` and `CTScan`, for example.
 
-The [`validate_tbox.py`](../scripts/validate_tbox.py) script checks all these structural constraints and the consistency of the 60 individuals in both serializations. Run: `python scripts/validate_tbox.py` -> all checks pass.
+The [`validate_tbox.py`](../scripts/validate_tbox.py) script checks all these structural constraints and the consistency of the 62 individuals in both serializations. Run: `python scripts/validate_tbox.py` -> all checks pass.
 
 The [`rdfkit.py`](../scripts/rdfkit.py) file is a small local RDF/SPARQL engine written for this project: it reads RDF/XML and Turtle and executes the `SELECT` queries used here. It was needed because installing `rdflib` was blocked by the network in the work environment. It depends only on `lxml`, which is already present.
 
@@ -49,7 +48,7 @@ The **HermiT** reasoner (bundled with Protégé 5.6.9) is called through [`Reaso
 Key points:
 
 - the ontology is **consistent**;
-- `MRI001`, `MRI002` and `MRI003` are inferred as `MRIExam`, even though that type is not written explicitly;
+- MRI examinations are ordinary `MRI` individuals covered by the restriction `MRI ⊑ ∃usesEquipment.MRIMachine`; there is no separate defined MRI-exam class;
 - the inverses `Appointment001 bookedBy Patient001` and `Invoice001 paidBy Payment001` are inferred;
 - adding a disjoint type, a second value for a functional property or a second value for an exactly-1 cardinality makes the ontology **inconsistent**.
 

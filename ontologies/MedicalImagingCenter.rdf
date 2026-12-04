@@ -8,29 +8,6 @@
      xmlns:skos="http://www.w3.org/2004/02/skos/core#"
      xmlns:swrl="http://www.w3.org/2003/11/swrl#"
      xmlns:ns0="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#">
-    <rdf:Description rdf:nodeID=":n115restriction">
-        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-        <owl:onProperty rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#usesEquipment"/>
-        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MRIMachine"/>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID=":n116intersection">
-        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-        <owl:intersectionOf rdf:nodeID=":n118list"/>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID=":n117list">
-        <rdf:first rdf:nodeID=":n115restriction"/>
-        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
-        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-    </rdf:Description>
-    <rdf:Description rdf:nodeID=":n118list">
-        <rdf:first rdf:resource="http://www.semanticweb.org/alaa/ontologies/2026/10/untitled-ontology-5#MedicalExam"/>
-        <rdf:rest rdf:nodeID=":n117list"/>
-        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
-        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
-    </rdf:Description>
     <rdf:Description rdf:nodeID=":n119restriction">
         <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Description"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>

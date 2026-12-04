@@ -4,7 +4,7 @@ This report documents the verification of the ontology with the **HermiT** reaso
 
 ## 1. Method and prerequisites
 
-- Loaded file: [`MedicalImagingCenter.rdf`](../ontologies/MedicalImagingCenter.rdf) (TBox + ABox, 60 named individuals).
+- Loaded file: [`MedicalImagingCenter.rdf`](../ontologies/MedicalImagingCenter.rdf) (TBox + ABox, 62 named individuals).
 - Prior structural validation: [`validate_tbox.py`](../scripts/validate_tbox.py). Before the fixes it failed on missing classes, properties, inverses and restrictions; after the fixes, **all checks pass**.
 - Why a Java program instead of the "Start reasoner" button? The HermiT launcher bundled with Protégé fails here with `NoClassDefFoundError: gnu/getopt/Getopt`. `ReasonerCheck.java` calls the same `org.semanticweb.HermiT.Reasoner` class directly, so the reasoning engine is identical. Two dependencies missing from the installation (internal OWLAPI libraries and `dk.brics.automaton`) are extracted and compiled automatically into a temporary folder by `run_reasoner_tests.py`; this changes neither the ontology nor the logical results and stays reproducible on any machine with a JDK.
 - Filtered raw output: [`screenshots/hermit_output.txt`](../screenshots/hermit_output.txt). One image per case: [`screenshots/hermit-1.png`](../screenshots/hermit-1.png) to [`screenshots/hermit-6.png`](../screenshots/hermit-6.png). These images are captures of the text result, not of the Protégé GUI; the procedure to redo the captures in the GUI is in [`screenshots/README.md`](../screenshots/README.md).
@@ -13,7 +13,7 @@ This report documents the verification of the ontology with the **HermiT** reaso
 
 | # | Test | Expected (table 8) | Observed | Evidence |
 |---|------|--------------------|----------|----------|
-| 1 | `MRI001` uses `MRIMachine001` (type `MRIMachine`) | `MRI001` inferred as `MRIExam` | `MRI001`, `MRI002`, `MRI003` inferred as `MRIExam` | `hermit-1.png` |
+| 1 | `MRI001` uses `MRIMachine001` (type `MRIMachine`) | `MRI001` is an `MRI` with an equipment link | `MRI001` keeps type `MRI`; `usesEquipment` → `MRIMachine001`, inverse `usedBy` inferred | `hermit-1.png` |
 | 2 | `Patient001 booksAppointment Appointment001` | inverse `bookedBy` inferred | `Appointment001 bookedBy → Patient001` | `hermit-1.png` |
 | 3 | `MRI001` typed as both `MRI` and `CTScan` | inconsistency (disjointness) | `coherent=false` | `hermit-2.png` |
 | 4 | `Invoice001` with two `generatedBy` | inconsistency (functional through the inverse) | `coherent=false` | `hermit-3.png` |
@@ -27,7 +27,7 @@ Additional cases from table 12:
 | T1 | `MRI001` also `CTScan` | inconsistent | `coherent=false` | `hermit-2.png` |
 | T2 | two `generatedBy` on `Invoice001` | inconsistent | `coherent=false` | `hermit-3.png` |
 | T3 | two `concernsExam` on `Appointment001` | inconsistent | `coherent=false` | `hermit-4.png` |
-| T4 | `MRI001` without an explicit equipment assertion | - | consistent and still `MRIExam`: the restriction `MRI ⊑ ∃usesEquipment.MRIMachine` is enough | `hermit-5.png` |
+| T4 | `MRI001` without an explicit equipment assertion | - | consistent; the restriction `MRI ⊑ ∃usesEquipment.MRIMachine` still entails an anonymous equipment filler | `hermit-5.png` |
 | T5 | `Patient001` also `Doctor` | inconsistent | `coherent=false` | `hermit-6.png` |
 
 The final ontology is **consistent** (`coherent=true`). Test T4 is kept on purpose: it shows the difference between an explicit fact and a logical consequence - the reasoner does not need the `usesEquipment` assertion to conclude, because the TBox axiom guarantees the existence of an MRI machine.
@@ -36,8 +36,8 @@ The final ontology is **consistent** (`coherent=true`). Test T4 is kept on purpo
 
 An OWL reasoner is a **deduction** engine: it starts from the facts written in the ontology and from logical rules (classes, restrictions, disjointness, inverses, cardinality), then computes every consequence that is true in **all** possible models.
 
-- **Forward chaining**: start from the facts (`MRI001` is an `MRI`, an `MRI` necessarily uses an `MRIMachine`) and move forward to the conclusion (`MRI001` is an `MRIExam`). This is exactly what HermiT highlights in yellow in Protégé.
-- **Backward chaining**: to answer "is `MRI001` an `MRIExam`?", the reasoner starts from the question and searches backwards for the axioms that could prove it.
+- **Forward chaining**: start from the facts (`MRI001` is an `MRI`, an `MRI` necessarily uses an `MRIMachine`) and move forward to the conclusion (`MRI001` uses some `MRIMachine`, so `MRIMachine001` is linked back through `usedBy`).
+- **Backward chaining**: to answer "does `MRI001` use an `MRIMachine`?", the reasoner starts from the question and searches backwards for the axioms that could prove it.
 - **Resolution and unification**: HermiT turns OWL axioms into normalized logical forms, then applies resolution rules; unification consists in finding the substitutions that make two expressions identical (for example matching `?x` with `MRI001`).
 - **Contradiction detection**: if we state at the same time that `MRI001` is an `MRI` and a `CTScan`, while an `owl:AllDisjointClasses` group forbids that double membership, no model exists: the ontology becomes inconsistent. Likewise, two values for a functional property or for an "exactly 1" cardinality violate a constraint and make the model impossible.
 

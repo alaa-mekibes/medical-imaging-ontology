@@ -1,8 +1,23 @@
-# RCR Project Roadmap: Medical Imaging Center
+# Medical Imaging Center Ontology
 
-This roadmap takes you from a fresh checkout to a full run of the ontology, reasoner, SPARQL queries, and local LLM demo.
+An OWL 2 ontology for a medical imaging center, with HermiT reasoning, SPARQL queries, and a local LLM-to-SPARQL demo. The case study models patients, staff, examinations, equipment, reports, appointments, and billing. **All patient data is synthetic.**
 
-Run every command from the project root.
+This is a university mini-project for **USTO-MB, Master AI** (Knowledge Representation and Reasoning). It is a learning example, not a production medical system.
+
+This guide takes you from a fresh checkout to a full run. Run every command from the project root.
+
+## Requirements
+
+- **Python 3** with `lxml` and `Pillow`.
+- **JDK** (Java 11 or newer) for the HermiT command-line checks.
+- **Protégé 5.6.9** to inspect the ontology in the GUI. The `Protege-5.6.9/` folder is not committed: download Protégé 5.6.9 and place it at the project root.
+- **Ollama** (optional) with `qwen2.5-coder:7b` for the local LLM demo.
+
+## Ontology diagram
+
+![OntoGraf diagram of the Medical Imaging Center ontology](diagrams/ontograph.svg)
+
+The graph is also available as [`diagrams/ontograph.svg`](diagrams/ontograph.svg). It shows the class hierarchy and the main object-property links between the center, people, examinations, equipment, documents, and transactions.
 
 ## 1. Check dependencies
 
@@ -38,11 +53,19 @@ If a check fails, read the message. The expected class, property, and individual
 
 Goal: inspect the classes, properties, and individuals in the Protégé interface.
 
-Commands:
+Windows:
 
 ```text
 Protege-5.6.9\Protege.exe
 ```
+
+Linux:
+
+```bash
+./Protege-5.6.9/Protege
+```
+
+macOS: open `Protégé.app` from the downloaded Protégé distribution.
 
 Then open:
 
@@ -211,10 +234,6 @@ Do not edit files in `reports/` or `screenshots/` by hand. Rerun the scripts to 
 
 `projectinfo.md` holds the assignment and tables 1 to 12.
 
-`catalog-v001.xml` tells Protégé where the ontology is.
-
-`Protege-5.6.9/` is the Protégé installation. Do not modify it.
-
 `ontologies/` holds the ontology files:
 
 - `MedicalImagingCenter.rdf`: the full ontology, including the TBox and ABox.
@@ -231,8 +250,12 @@ Do not edit files in `reports/` or `screenshots/` by hand. Rerun the scripts to 
 
 `screenshots/` holds HermiT proof output. The images are generated from the text result, not from the Protégé interface.
 
-`assets/` holds the ontology diagram.
+`diagrams/` holds the OntoGraf diagram `ontograph.svg`.
 
 `AGENTS.md` holds instructions for coding agents. You do not need it to run the project.
 
 The final report is `reports/report.md`.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).

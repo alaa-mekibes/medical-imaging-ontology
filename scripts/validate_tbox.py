@@ -182,7 +182,7 @@ def main() -> int:
           f"missing {sorted(names(EXPECTED_FUNCTIONAL - functional))}")
 
     restrictions = set(tbox.subjects(RDF_TYPE, URIRef(OWL + "Restriction")))
-    check(len(restrictions) == 17, "17 OWL restrictions", errors, f"found {len(restrictions)}")
+    check(len(restrictions) == 16, "16 OWL restrictions", errors, f"found {len(restrictions)}")
 
     disjoint_nodes = set(tbox.subjects(RDF_TYPE, URIRef(OWL + "AllDisjointClasses")))
     check(len(disjoint_nodes) == 7, "7 AllDisjointClasses groups", errors,

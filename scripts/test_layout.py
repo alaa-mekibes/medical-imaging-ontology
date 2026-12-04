@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = next(p for p in (HERE, *HERE.parents) if (p / "projectinfo.md").exists())
 
 EXPECTED_DIRS = {
-    "ontologies", "scripts", "reasoning", "sparql", "reports", "screenshots", "assets",
+    "ontologies", "scripts", "reasoning", "sparql", "reports", "screenshots", "diagrams",
 }
 EXPECTED_FILES = {
     "ontologies/MedicalImagingCenter.rdf",
@@ -39,7 +39,7 @@ EXPECTED_FILES = {
     "reports/tests_final.txt",
     "screenshots/README.md",
     "screenshots/hermit_output.txt",
-    "assets/medical_imaging_center_ontology.png",
+    "diagrams/ontograph.svg",
 }
 ALLOWED_ROOT = {
     "projectinfo.md", "catalog-v001.xml", "README.md", "AGENTS.md", "LICENSE",
